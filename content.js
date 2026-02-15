@@ -5,6 +5,7 @@ console.log("Janus Loaded");
 let isGhostMode = false;
 let isWaiting = false;
 let currentChatId = null;
+let ghostSessionContext = [];
 
 //detects the unique conversation id from the URL
 function getChatId() {
@@ -129,6 +130,7 @@ function saveGhostMessage(text, isUser) {
 function restoreGhostMessages() {
     const body = document.querySelector(".ghost-window-body");
     if (body) body.innerHTML = "";
+    ghostSessionContext = [];
     const chatId = getChatId();
     currentChatId = chatId; 
     
@@ -170,7 +172,12 @@ function injectGhostBubble(text, isUser, shouldSave = true) {
     //auto scroll to bottom
     container.scrollTop = container.scrollHeight;
 
-    if (shouldSave) saveGhostMessage(text, isUser);
+    if (shouldSave)
+    {
+        saveGhostMessage(text, isUser);
+        const prefix = isUser ? "User: " : "AI: ";
+        ghostSessionContext.push(prefix + text);
+    }
 }
 
 function showLoading() {
@@ -222,47 +229,71 @@ function scrapeContext() {
 }
 
 function setupInterceptor() {
-    document.body.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", (event) => {
+        
+        //intercept enter in main chat window
         if (isGhostMode && event.key === "Enter" && !event.shiftKey) {
             event.preventDefault();
             event.stopPropagation();
+            event.stopImmediatePropagation();
+            
             if (isWaiting) return;
 
             const inputBox = getChatInput();
-            if (inputBox) {
-                const stolenText = inputBox.innerText || inputBox.value;
-                if (!stolenText.trim()) return;
+            if (!inputBox) return;
 
-                isWaiting = true;
-                const screenContext = scrapeContext(); 
-                
-                injectGhostBubble(stolenText, true);
-                inputBox.innerHTML = ""; 
-                showLoading();
+            const stolenText = inputBox.innerText || inputBox.value;
+            if (!stolenText || !stolenText.trim()) return;
 
-                chrome.storage.local.get(["activeProvider"], (result) => {
-                    const provider = result.activeProvider || "gemini";
-                    chrome.runtime.sendMessage(
-                        { 
-                            action: "fetchGhostReply", 
-                            prompt: stolenText, 
-                            context: screenContext, 
-                            provider: provider 
-                        }, 
-                        (response) => {
-                            removeLoading();
-                            isWaiting = false;
-                            if (response && response.success) {
-                                injectGhostBubble(response.data, false);
-                            } else {
-                                injectGhostBubble("Error: " + (response.error || "Unknown"), false);
-                            }
+            isWaiting = true;
+            // context maintain logi
+            const screenContext = scrapeContext(); 
+            const memoryContext = ghostSessionContext.join("\n");
+            const combinedContext = `
+            [MAIN CHAT VISIBLE CONTEXT]:
+            ${screenContext}
+
+            [JANUS SESSION HISTORY]:
+            ${memoryContext}
+            `;
+            injectGhostBubble(stolenText, true); 
+            
+            if (typeof inputBox.value === 'string') inputBox.value = ""; 
+            else inputBox.innerText = "";
+            
+            showLoading();
+
+            chrome.storage.local.get(["activeProvider"], (result) => {
+                const provider = result.activeProvider || "gemini";
+                chrome.runtime.sendMessage(
+                    { 
+                        action: "fetchGhostReply", 
+                        prompt: stolenText, 
+                        context: combinedContext,
+                        provider: provider 
+                    }, 
+                    (response) => {
+                        removeLoading();
+                        isWaiting = false;
+                        if (response && response.success) {
+                            injectGhostBubble(response.data, false);
+                        } else {
+                            injectGhostBubble("Error: " + (response.error || "Unknown"), false);
                         }
-                    );
-                });
+                    }
+                );
+            });
+        }
+        
+        else if (!isGhostMode && event.key === "Enter" && !event.shiftKey) {
+            const inputBox = getChatInput();
+            if (inputBox && (event.target === inputBox || inputBox.contains(event.target))) {
+                console.log(" user is on main chat, janus session history cleared from context");
+                ghostSessionContext = []; //resets
             }
         }
-    }, true);
+
+    }, true); 
 }
 
 function setupCopyListeners() {
