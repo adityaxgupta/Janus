@@ -77,9 +77,6 @@
     const title = root.querySelector(".title");
     const sizeButton = root.querySelector(".size");
 
-    const highlight = new CSSStyleSheet();
-    document.adoptedStyleSheets = [...document.adoptedStyleSheets, highlight];
-
     let frame = null;
     let port = null;
     let queue = [];
@@ -141,11 +138,6 @@
         if (alive()) chrome.storage.local.set({ windowPlace: place });
     }
 
-    function showCapture() {
-        const on = capture && isOpen();
-        highlight.replaceSync(on ? `:is(${site.composer}) { outline: 2px solid #0078d4 !important; outline-offset: 4px !important; border-radius: 2px; }` : "");
-    }
-
     function attach() {
         if (host.isConnected) return;
         port = null;
@@ -167,7 +159,6 @@
         panel.hidden = false;
         launcher.hidden = true;
         layout();
-        showCapture();
         frame.focus();
         send({ type: "focus" });
     }
@@ -175,7 +166,6 @@
     function close() {
         panel.hidden = true;
         launcher.hidden = false;
-        showCapture();
         document.querySelector(site.composer)?.focus();
     }
 
@@ -321,12 +311,10 @@
         place = saved.windowPlace ?? place;
         capture = saved.captureEnter ?? true;
         layout();
-        showCapture();
     });
     chrome.storage.onChanged.addListener((changes) => {
         if (!changes.captureEnter) return;
         capture = changes.captureEnter.newValue ?? true;
-        showCapture();
     });
 
     attach();

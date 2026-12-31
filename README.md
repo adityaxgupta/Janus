@@ -82,7 +82,7 @@ Each conversation has its own side chat, which will be there when you come back 
 
 ### Asking from the site's own chat box
 
-While Janus is open, pressing `Enter` in the site's chat box sends your text to Janus instead of the site. A blue outline around the box shows when this is on. The site's send button still sends to the site.
+While Janus is open, pressing `Enter` in the site's chat box sends your text to Janus instead of the site. The site's send button still sends to the site.
 
 To turn this off, use the **Catch Enter in chat** switch at the bottom of the window.
 
