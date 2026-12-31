@@ -109,6 +109,7 @@ Janus has no server and collects no analytics. When you ask a question, it sends
 - up to 15 recent messages from the open chat (you can change the number in settings, or set it to 0)
 - earlier messages from the same side chat
 - your API key for that provider
+- if you use OpenRouter, the name Janus and a link to this repository, so OpenRouter can label the usage
 
 Keys and side chats are stored in your browser and aren't encrypted, so be careful on a shared computer. With a model on your own computer, your questions and chats stay there.
 

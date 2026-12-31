@@ -71,6 +71,7 @@ export const PROVIDERS = [
     }
 ];
 
+const HOMEPAGE = "https://github.com/adityaxgupta/Janus";
 const LOW_EFFORT_MODELS = ["deepseek-flash", "kimi-k3.2-flash"];
 const LOCAL_HOST = /^([^.]+|(127|10|192\.168|169\.254|172\.(1[6-9]|2\d|3[01])|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.[\d.]+|.+\.(local|localhost|lan|internal|home\.arpa))$/;
 const NOT_CHAT = /embed|minilm|bge|rerank|whisper|tts|transcri|realtime|audio|moderation|guard|image|dall-e|veo|sora/i;
@@ -247,6 +248,10 @@ async function send(connection, path, options, model) {
         headers["anthropic-dangerous-direct-browser-access"] = "true";
     } else if (key) {
         headers.Authorization = `Bearer ${key}`;
+    }
+    if (baseUrl.startsWith("https://openrouter.ai/")) {
+        headers["HTTP-Referer"] = HOMEPAGE;
+        headers["X-OpenRouter-Title"] = "Janus";
     }
     let status;
     let text;

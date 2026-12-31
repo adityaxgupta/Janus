@@ -162,6 +162,21 @@ test("the OpenAI request has only the needed fields", async () => {
     assert.deepEqual(requests[1].body.messages, [{ role: "user", content: "Hi" }]);
 });
 
+test("only OpenRouter is told which app is asking", async (t) => {
+    const homepage = "https://github.com/adityaxgupta/Janus";
+    const { mock } = t.mock.method(globalThis, "fetch", async () => new Response(events(delta({ content: "ok" }), "[DONE]")));
+    const custom = { id: "custom_1", name: "Mine", url: "https://openrouter.ai/api/v1", key: KEY, model: "m" };
+    const settings = { customProviders: [custom], ...Object.fromEntries(PROVIDERS.map(({ id }) => [`${id}ApiKey`, KEY])) };
+    for (const id of [...PROVIDERS.map((provider) => provider.id), "custom_1"]) {
+        await ask(connectionFor(settings, id));
+        const { headers } = mock.calls.at(-1).arguments[1];
+        const expected = ["openrouter", "custom_1"].includes(id) ? [homepage, "Janus"] : [undefined, undefined];
+        assert.deepEqual([headers["HTTP-Referer"], headers["X-OpenRouter-Title"]], expected, id);
+    }
+    const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"));
+    assert.equal(manifest.homepage_url, homepage);
+});
+
 test("the Anthropic request uses the Messages API", async () => {
     reply = stream([
         ["message_start", { type: "message_start", message: { content: [], stop_reason: null } }],
