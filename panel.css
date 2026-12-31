@@ -1,0 +1,222 @@
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    display: flex;
+    gap: 4px;
+    padding: 4px 12px 8px;
+    border-bottom: 1px solid var(--stroke);
+}
+
+#provider {
+    flex: 1;
+    min-width: 0;
+    text-overflow: ellipsis;
+}
+
+#progress {
+    position: relative;
+    height: 2px;
+    margin-top: -2px;
+    overflow: hidden;
+}
+
+#progress::before {
+    content: "";
+    position: absolute;
+    inset: 0 60% 0 0;
+    background: var(--accent);
+    animation: slide 1.4s ease-in-out infinite;
+}
+
+@keyframes slide {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(250%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #progress::before {
+        inset: 0;
+        animation: none;
+    }
+}
+
+#log {
+    flex: 1;
+    min-height: 0;
+    padding: 12px;
+    overflow: hidden auto;
+    background: var(--surface);
+    outline: none;
+}
+
+#empty {
+    display: grid;
+    gap: 8px;
+    max-width: 34em;
+    color: var(--text-2);
+}
+
+#empty p {
+    margin: 0;
+}
+
+#empty p:first-child {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#empty button {
+    justify-self: start;
+}
+
+kbd {
+    padding: 1px 5px;
+    background: var(--surface-alt);
+    border: 1px solid var(--stroke);
+    border-radius: 3px;
+    font: 12px var(--font);
+}
+
+.question {
+    margin: 16px 0 10px;
+    padding: 8px 10px;
+    background: var(--surface-alt);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.question:first-of-type {
+    margin-top: 0;
+}
+
+.question blockquote,
+#quote span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin: 0 0 6px;
+    color: var(--text-2);
+    font-size: 13px;
+}
+
+.thinking {
+    margin-bottom: 8px;
+    color: var(--text-2);
+    font-size: 13px;
+}
+
+.thinking div {
+    margin-top: 4px;
+    padding-left: 10px;
+    border-left: 1px solid var(--stroke);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    margin-top: 6px;
+    color: var(--text-2);
+    font-size: 12px;
+}
+
+.meta button {
+    min-height: 24px;
+    padding: 2px 8px;
+}
+
+.error {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: 1px solid var(--critical);
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.error div {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+#form {
+    padding: 10px 12px;
+    border-top: 1px solid var(--stroke);
+}
+
+#quote {
+    display: flex;
+    align-items: start;
+    gap: 4px;
+    margin-bottom: 8px;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent);
+}
+
+#quote span {
+    flex: 1;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#box {
+    display: flex;
+    align-items: end;
+    gap: 8px;
+}
+
+#input {
+    flex: 1;
+    min-width: 0;
+    max-height: 40vh;
+    resize: none;
+    field-sizing: content;
+}
+
+#send {
+    min-width: 64px;
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    color: var(--text-2);
+    font-size: 12px;
+}
+
+#status {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+footer label {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+}

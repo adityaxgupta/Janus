@@ -1,39 +1,119 @@
 {
-  "manifest_version": 3,
-  "name": "Janus",
-  "version": "1.0",
-  "description": "Chat with AI inside your favourite LLM without cluttering your context history.",
-  "permissions": [
-    "storage", 
-    "activeTab",
-    "scripting"
-  ],
-  "host_permissions": [
-    "https://gemini.google.com/*",
-    "https://chatgpt.com/*",
-    "https://deepseek.com/*",
-    "https://chat.deepseek.com/*"
-  ],
-  "optional_host_permissions": [
-    "https://*/*",
-    "http://*/*"
-  ],
-  "action": {
-    "default_popup": "popup.html"
-  },
-  "content_scripts": [
-    {
-      "matches": [
-        "https://gemini.google.com/*", 
+    "manifest_version": 3,
+    "name": "Janus",
+    "version": "2.0",
+    "description": "Ask side questions about the chat you are in, without adding them to that chat.",
+    "minimum_chrome_version": "124",
+    "icons": {
+        "16": "icons/16.png",
+        "32": "icons/32.png",
+        "48": "icons/48.png",
+        "128": "icons/128.png"
+    },
+    "permissions": [
+        "storage",
+        "unlimitedStorage",
+        "scripting",
+        "declarativeNetRequestWithHostAccess"
+    ],
+    "host_permissions": [
         "https://chatgpt.com/*",
-        "https://deepseek.com/*",
-        "https://chat.deepseek.com/*"
-      ],
-      "js": ["adapters.js", "markdown.js", "content.js"],
-      "css": ["styles.css"]
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://chat.deepseek.com/*",
+        "https://chat.qwen.ai/*",
+        "https://www.qianwen.com/*",
+        "https://www.kimi.com/*",
+        "https://kimi.com/*",
+        "https://www.kimi.ai/*",
+        "https://generativelanguage.googleapis.com/*",
+        "https://api.openai.com/*",
+        "https://api.anthropic.com/*",
+        "https://api.deepseek.com/*",
+        "https://openrouter.ai/*",
+        "https://dashscope-intl.aliyuncs.com/*",
+        "https://api.moonshot.ai/*",
+        "https://api.groq.com/*",
+        "https://api.mistral.ai/*",
+        "https://api.grok.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+    ],
+    "optional_host_permissions": [
+        "https://*/*",
+        "http://*/*"
+    ],
+    "action": {
+        "default_title": "Janus"
+    },
+    "commands": {
+        "_execute_action": {
+            "suggested_key": {
+                "default": "Alt+J"
+            }
+        }
+    },
+    "options_ui": {
+        "page": "settings.html",
+        "open_in_tab": true
+    },
+    "background": {
+        "service_worker": "background.js",
+        "scripts": [
+            "background.js"
+        ]
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://chatgpt.com/*",
+                "https://claude.ai/*",
+                "https://gemini.google.com/*",
+                "https://chat.deepseek.com/*",
+                "https://chat.qwen.ai/*",
+                "https://www.qianwen.com/*",
+                "https://www.kimi.com/*",
+                "https://kimi.com/*",
+                "https://www.kimi.ai/*"
+            ],
+            "js": [
+                "sites.js",
+                "content.js"
+            ]
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "panel.html"
+            ],
+            "matches": [
+                "https://chatgpt.com/*",
+                "https://claude.ai/*",
+                "https://gemini.google.com/*",
+                "https://chat.deepseek.com/*",
+                "https://chat.qwen.ai/*",
+                "https://www.qianwen.com/*",
+                "https://www.kimi.com/*",
+                "https://kimi.com/*",
+                "https://www.kimi.ai/*"
+            ]
+        }
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'"
+    },
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "janus@side-chat",
+            "strict_min_version": "153.0",
+            "data_collection_permissions": {
+                "required": [
+                    "websiteContent",
+                    "personalCommunications",
+                    "authenticationInfo"
+                ]
+            }
+        }
     }
-  ],
-  "background": {
-    "service_worker": "background.js"
-  }
 }

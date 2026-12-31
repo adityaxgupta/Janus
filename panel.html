@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Janus</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="controls.css">
+    <link rel="stylesheet" href="vendor/katex.min.css">
+    <link rel="stylesheet" href="markdown.css">
+    <link rel="stylesheet" href="panel.css">
+    <script src="vendor/markdown-it.min.js" defer></script>
+    <script src="vendor/markdown-it-footnote.min.js" defer></script>
+    <script src="vendor/katex.min.js" defer></script>
+    <script src="vendor/mhchem.min.js" defer></script>
+    <script src="vendor/purify.min.js" defer></script>
+    <script src="vendor/highlight.min.js" defer></script>
+    <script src="panel.js" type="module"></script>
+</head>
+<body>
+    <header>
+        <select id="provider" aria-label="Answer with"></select>
+        <button id="clear" type="button" class="icon" title="Clear this side chat" aria-label="Clear this side chat">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5v-2h3v2M4 4.5l.6 9h6.8l.6-9M6.7 7v4M9.3 7v4"/></svg>
+        </button>
+        <button id="settings" type="button" class="icon" title="Settings" aria-label="Settings">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1.5 4.5h7M12.5 4.5h2M1.5 11.5h2M7.5 11.5h7"/><circle cx="10.5" cy="4.5" r="2"/><circle cx="5.5" cy="11.5" r="2"/></svg>
+        </button>
+    </header>
+    <div id="progress" hidden></div>
+    <main id="log" tabindex="-1">
+        <div id="empty"></div>
+    </main>
+    <section id="form">
+        <div id="quote" hidden>
+            <span></span>
+            <button type="button" class="icon" title="Remove quote" aria-label="Remove quote">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9"/></svg>
+            </button>
+        </div>
+        <div id="box">
+            <textarea id="input" rows="1" placeholder="Ask on the side" aria-label="Your question"></textarea>
+            <button id="send" type="button" class="primary">Ask</button>
+        </div>
+        <footer>
+            <span id="status" role="status"></span>
+            <label title="When this is on, pressing Enter in the main chat box asks Janus instead. The site's own send button still works as usual.">
+                <span>Catch Enter in chat</span>
+                <input id="capture" type="checkbox" role="switch">
+            </label>
+        </footer>
+    </section>
+</body>
+</html>

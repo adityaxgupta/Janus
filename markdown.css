@@ -1,0 +1,398 @@
+.md {
+    --green: oklch(from var(--accent) l c 150);
+    --purple: oklch(from var(--accent) l c 305);
+    --orange: oklch(from var(--accent) l c 60);
+    counter-reset: katexEqnNo mmlEqnNo;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.md > :first-child {
+    margin-top: 0;
+}
+
+.md > :last-child {
+    margin-bottom: 0;
+}
+
+.md :is(p, ul, ol, dl, blockquote, figure, .code, .table, details, .diagram) {
+    margin: 0.6em 0;
+}
+
+.md :is(h1, h2, h3, h4, h5, h6) {
+    margin: 1em 0 0.4em;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.md h1 {
+    font-size: 1.3em;
+}
+
+.md h2 {
+    font-size: 1.18em;
+}
+
+.md h3 {
+    font-size: 1.08em;
+}
+
+.md :is(ul, ol) {
+    padding-inline-start: 1.7em;
+}
+
+.md li {
+    margin: 0.2em 0;
+}
+
+.md li > :is(p, ul, ol) {
+    margin: 0.2em 0;
+}
+
+.md .task {
+    list-style: none;
+}
+
+.md .task input {
+    margin: 0 0.45em 0 0;
+    margin-inline: -1.4em 0.45em;
+    accent-color: var(--accent);
+    vertical-align: -0.1em;
+}
+
+.md dt {
+    font-weight: 600;
+}
+
+.md dd {
+    margin-inline-start: 1.4em;
+}
+
+.md hr {
+    margin: 1em 0;
+    border: 0;
+    border-top: 1px solid var(--stroke);
+}
+
+.md a {
+    color: var(--accent);
+}
+
+.md :is(a, button, summary):focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+}
+
+.md blockquote {
+    padding-inline-start: 10px;
+    border-inline-start: 3px solid var(--stroke);
+    color: var(--text-2);
+}
+
+.md .alert {
+    --kind: var(--accent);
+    border-color: var(--kind);
+    color: inherit;
+}
+
+.md .alert > p {
+    margin: 0.2em 0;
+}
+
+.md .alert-title {
+    color: var(--kind);
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.md .tip {
+    --kind: var(--green);
+}
+
+.md .important {
+    --kind: var(--purple);
+}
+
+.md .warning {
+    --kind: var(--orange);
+}
+
+.md .caution {
+    --kind: var(--critical);
+}
+
+.md :is(code, kbd, samp, pre) {
+    font-family: var(--mono);
+}
+
+.md :is(code, samp) {
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+    background: var(--hover);
+    font-size: 0.9em;
+    unicode-bidi: isolate;
+}
+
+.md kbd {
+    padding: 0 0.35em;
+    border: 1px solid var(--stroke-strong);
+    border-radius: 4px;
+    font-size: 0.85em;
+}
+
+.md mark {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+    color: inherit;
+}
+
+.md :is(sub, sup) {
+    line-height: 0;
+}
+
+.md pre {
+    margin: 0;
+    padding: 8px 10px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    font-size: 0.9em;
+    tab-size: 4;
+}
+
+.md pre code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+}
+
+.md .tex {
+    color: var(--text-2);
+    white-space: pre-wrap;
+}
+
+.md .code {
+    border: 1px solid var(--stroke);
+    border-radius: 4px;
+    background: var(--surface-alt);
+    overflow: hidden;
+}
+
+.md .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 2px 2px 10px;
+    border-bottom: 1px solid var(--stroke);
+    color: var(--text-2);
+    direction: ltr;
+    font-size: 0.85em;
+}
+
+.md .copy,
+.md .load-image {
+    min-height: 0;
+    padding: 2px 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.md .copy {
+    flex: none;
+}
+
+.md .load-image {
+    max-width: 100%;
+    padding: 4px 10px;
+    border-color: var(--stroke-strong);
+    background: var(--surface);
+    text-align: start;
+}
+
+.md .copy:hover {
+    background: var(--hover);
+}
+
+.md .load-image:hover {
+    background: var(--surface-alt);
+}
+
+.md img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+
+.md .table {
+    overflow-x: auto;
+}
+
+.md :is(pre, .table, .katex-display, .diagram) {
+    scrollbar-width: thin;
+}
+
+.md table {
+    border-collapse: collapse;
+    font-size: 0.95em;
+}
+
+.md :is(th, td) {
+    min-width: 4em;
+    padding: 4px 8px;
+    border: 1px solid var(--stroke);
+    overflow-wrap: break-word;
+    vertical-align: top;
+}
+
+.md th {
+    background: var(--surface-alt);
+    font-weight: 600;
+}
+
+.md th:not([align]) {
+    text-align: start;
+}
+
+.md details {
+    padding: 6px 10px;
+    border: 1px solid var(--stroke);
+    border-radius: 4px;
+}
+
+.md summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.md .footnotes {
+    color: var(--text-2);
+    font-size: 0.9em;
+}
+
+.md .katex {
+    font-size: 1.1em;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.md .katex-display {
+    margin: 0.6em 0;
+    padding: 3px 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.md .katex-error {
+    font-family: var(--mono);
+    font-size: 0.9em;
+}
+
+.md .diagram {
+    --mermaid-background: var(--surface-alt);
+    --mermaid-mainBkg: var(--surface);
+    --mermaid-primaryColor: var(--surface);
+    --mermaid-nodeBorder: var(--stroke-strong);
+    --mermaid-primaryBorderColor: var(--stroke-strong);
+    --mermaid-lineColor: var(--text-2);
+    --mermaid-signalColor: var(--text-2);
+    --mermaid-textColor: var(--text);
+    --mermaid-primaryTextColor: var(--text);
+    --mermaid-nodeTextColor: var(--text);
+    --mermaid-titleColor: var(--text);
+    --mermaid-clusterBkg: var(--surface-alt);
+    --mermaid-clusterBorder: var(--stroke-strong);
+    --mermaid-noteBkgColor: var(--surface-alt);
+    --mermaid-noteBorderColor: var(--accent);
+    --mermaid-noteTextColor: var(--text);
+    --mermaid-gridColor: var(--stroke);
+    --mermaid-critBkgColor: color-mix(in srgb, var(--critical) 25%, var(--surface));
+    --mermaid-critBorderColor: var(--critical);
+    --mermaid-mindmapTextColor: var(--text);
+    --mermaid-fillType0: var(--surface);
+    --mermaid-fillType1: var(--surface);
+    --mermaid-fillType2: var(--surface);
+    --mermaid-fillType3: var(--surface);
+    --mermaid-faceColor: var(--surface);
+    --mermaid-quadrant1Fill: var(--surface);
+    --mermaid-quadrant2Fill: var(--surface-alt);
+    --mermaid-quadrant3Fill: var(--surface);
+    --mermaid-quadrant4Fill: var(--surface-alt);
+    --mermaid-pieOuterStrokeColor: transparent;
+    --mermaid-pieStrokeColor: var(--surface);
+    --mermaid-pie1: color-mix(in srgb, var(--accent) 45%, var(--surface));
+    --mermaid-pie2: color-mix(in srgb, var(--orange) 45%, var(--surface));
+    --mermaid-pie3: color-mix(in srgb, var(--green) 45%, var(--surface));
+    --mermaid-pie4: color-mix(in srgb, var(--purple) 45%, var(--surface));
+    --mermaid-pie5: color-mix(in srgb, var(--critical) 45%, var(--surface));
+    --mermaid-pie6: color-mix(in srgb, var(--text-2) 45%, var(--surface));
+    --mermaid-pie7: color-mix(in srgb, var(--accent) 20%, var(--surface));
+    --mermaid-pie8: color-mix(in srgb, var(--orange) 20%, var(--surface));
+    --mermaid-strokeWidth: 1px;
+    --mermaid-dropShadow: none;
+    contain: paint;
+    margin: 0;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.md .diagram svg {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+}
+
+.md .diagram .node:has(> [fill]:not([fill^="var("], [fill="none"], text)) text:not([fill]) {
+    fill: black;
+}
+
+.md .hljs-comment,
+.md .hljs-quote,
+.md .hljs-meta {
+    color: var(--text-2);
+}
+
+.md .hljs-comment {
+    font-style: italic;
+}
+
+.md :is(.hljs-keyword, .hljs-literal, .hljs-selector-tag, .hljs-type, .hljs-tag, .hljs-name, .hljs-section) {
+    color: var(--accent);
+}
+
+.md :is(.hljs-string, .hljs-regexp, .hljs-addition, .hljs-char) {
+    color: var(--green);
+}
+
+.md :is(.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-variable, .hljs-template-variable, .hljs-attr, .hljs-attribute) {
+    color: var(--orange);
+}
+
+.md :is(.hljs-title, .hljs-built_in, .hljs-selector-class, .hljs-selector-id) {
+    color: var(--purple);
+}
+
+.md .hljs-deletion {
+    color: var(--critical);
+}
+
+.md .hljs-addition,
+.md .hljs-deletion {
+    display: inline-block;
+    min-width: 100%;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.md .hljs-emphasis {
+    font-style: italic;
+}
+
+.md .hljs-strong {
+    font-weight: 600;
+}

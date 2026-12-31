@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Janus settings</title>
+    <link rel="icon" href="icons/32.png">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="controls.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <main>
+        <h1>Janus settings</h1>
+
+        <section>
+            <h2>Providers</h2>
+            <p>Add a key for any of these. Keys are stored in this browser and sent only to the provider they belong to.</p>
+            <div id="providers"></div>
+        </section>
+
+        <section>
+            <h2>Local and custom servers</h2>
+            <p>Ollama, LM Studio, llama.cpp, vLLM and anything else that accepts OpenAI style chat requests.</p>
+            <div id="servers"></div>
+            <button id="add" type="button">Add a server</button>
+        </section>
+
+        <section>
+            <h2>In the chat</h2>
+            <label class="setting">
+                <span>Messages to read<small>How much of the open chat goes along with your question. Use fewer for small local models.</small></span>
+                <input id="contextMessages" type="number" min="0" max="100" step="1">
+            </label>
+            <label class="setting">
+                <span>Catch Enter in the chat box<small>While Janus is open, Enter in the site's chat box asks Janus. The site's send button still sends to the site.</small></span>
+                <input id="captureEnter" type="checkbox" role="switch">
+            </label>
+        </section>
+    </main>
+
+    <datalist id="addresses">
+        <option value="http://localhost:11434">Ollama</option>
+        <option value="http://localhost:1234">LM Studio</option>
+        <option value="http://localhost:8080">llama.cpp</option>
+        <option value="http://localhost:8000">vLLM</option>
+    </datalist>
+
+    <template id="row">
+        <details name="connection">
+            <summary>
+                <input type="radio" name="active">
+                <span class="name"></span>
+                <span class="state"></span>
+            </summary>
+            <form autocomplete="off">
+                <label class="custom"><span>Name</span><input name="name" placeholder="Ollama"></label>
+                <label class="custom"><span>Address</span><input name="url" list="addresses" placeholder="http://localhost:11434" spellcheck="false"></label>
+                <label><span>API key</span><input name="key" type="password" autocomplete="off" spellcheck="false"></label>
+                <label><span>Model</span><input name="model" spellcheck="false"></label>
+                <datalist></datalist>
+                <div class="actions">
+                    <button class="primary">Save and test</button>
+                    <button class="remove" type="button">Remove</button>
+                    <a target="_blank" rel="noopener noreferrer">Get a key</a>
+                </div>
+                <p class="result" role="status"></p>
+            </form>
+        </details>
+    </template>
+    <script type="module" src="settings.js"></script>
+</body>
+</html>
